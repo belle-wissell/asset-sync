@@ -5,6 +5,8 @@ Command-line tool that keeps data and assets in sync for offline apps. You provi
 ## Key features
 
 - Local content is only updated after each source downloads successfully. If a file download fails, the source is skipped, leaving the existing content in place.
+- New content is swapped in with renames, never by deleting the old content first. If a run is interrupted mid-swap (crash, power cut, restart), the next run puts the old content back before it starts.
+- Downloads are staged in a hidden `.asset-sync` folder inside `outputDir`, which is removed when the run ends. A `.asset-sync.lock` file stops two runs writing to the same `outputDir` at once; a lock left by a process that is no longer running is taken over.
 - Asset files are renamed to logically follow JSON structure, and JSON data is automatically rewritten to point to the correct asset files.
 - Works as a per-project dependency during development, and can be scheduled to run nightly by the OS on a kiosk machine, keeping content up-to-date and allowing kiosk apps to run offline.
 
